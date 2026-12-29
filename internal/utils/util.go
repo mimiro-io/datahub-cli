@@ -77,8 +77,13 @@ func ResolveFormat(cmd *cobra.Command) string {
 
 func HandleError(err error) {
 	if err != nil {
-		pterm.Error.Println(err.Error())
-		pterm.Println()
+		if pterm.Output {
+			pterm.Error.Println(err.Error())
+			pterm.Println()
+		} else {
+			// Keep diagnostics visible without mixing them into pretty or JSON output.
+			fmt.Fprintln(os.Stderr, err)
+		}
 		os.Exit(1)
 	}
 }
